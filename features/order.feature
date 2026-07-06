@@ -47,6 +47,7 @@ Feature: E-commerce Order Pricing Promotions
       | 粉底液         | 2        |
 
   @wip
+  @skip
   Scenario: Buy-one-get-one for cosmetics - same product twice
     Given the buy one get one promotion for cosmetics is active
     When a customer places an order with:
@@ -59,7 +60,7 @@ Feature: E-commerce Order Pricing Promotions
       | productName | quantity |
       | 口紅          | 3        |
 
-  @skip
+  @wip
   Scenario: Buy-one-get-one for cosmetics - mixed categories
     Given the buy one get one promotion for cosmetics is active
     When a customer places an order with:
