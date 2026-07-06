@@ -60,7 +60,6 @@ Feature: E-commerce Order Pricing Promotions
       | productName | quantity |
       | 口紅          | 3        |
 
-  @wip
   Scenario: Buy-one-get-one for cosmetics - mixed categories
     Given the buy one get one promotion for cosmetics is active
     When a customer places an order with:
@@ -75,7 +74,6 @@ Feature: E-commerce Order Pricing Promotions
       | 襪子          | 1        |
       | 口紅          | 2        |
 
-  @skip
   Scenario: Multiple promotions stacked
     Given the threshold discount promotion is configured:
       | threshold | discount |
