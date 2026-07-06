@@ -6,6 +6,7 @@ export class OrderService {
     this.promotions = [];
     this.orderItems = [];
     this.thresholdDiscount = null;
+    this.buyOneGetOneCosmeticsActive = false;
   }
 
   /**
@@ -14,6 +15,7 @@ export class OrderService {
   noPromotions() {
     this.promotions = [];
     this.thresholdDiscount = null;
+    this.buyOneGetOneCosmeticsActive = false;
   }
 
   /**
@@ -32,7 +34,7 @@ export class OrderService {
    * 激活化妝品買一送一促銷
    */
   activateBuyOneGetOneCosmetics() {
-    // Implementation to be done
+    this.buyOneGetOneCosmeticsActive = true;
   }
 
   /**
@@ -110,10 +112,18 @@ export class OrderService {
    * @returns {Array} 商品列表
    */
   getCustomerItems() {
-    // 暫時返回訂單項目本身（沒有買一送一促銷的邏輯）
-    return this.orderItems.map(item => ({
-      productName: item.productName,
-      quantity: item.quantity
-    }));
+    return this.orderItems.map(item => {
+      let quantity = item.quantity;
+      
+      // 應用買一送一促銷（化妝品類別）
+      if (this.buyOneGetOneCosmeticsActive && item.category === 'cosmetics') {
+        quantity = item.quantity * 2;
+      }
+      
+      return {
+        productName: item.productName,
+        quantity: quantity
+      };
+    });
   }
 }
