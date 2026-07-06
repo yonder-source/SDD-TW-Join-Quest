@@ -5,7 +5,7 @@ export class OrderService {
   constructor() {
     this.promotions = [];
     this.orderItems = [];
-    this.orderTotal = 0;
+    this.thresholdDiscount = null;
   }
 
   /**
@@ -13,6 +13,7 @@ export class OrderService {
    */
   noPromotions() {
     this.promotions = [];
+    this.thresholdDiscount = null;
   }
 
   /**
@@ -21,7 +22,10 @@ export class OrderService {
    * @param {number} discount - 折扣金額
    */
   setThresholdDiscount(threshold, discount) {
-    // Implementation to be done
+    this.thresholdDiscount = {
+      threshold,
+      discount
+    };
   }
 
   /**
@@ -48,10 +52,10 @@ export class OrderService {
   }
 
   /**
-   * 計算訂單總額
-   * @returns {number} 訂單總額
+   * 計算訂單原始金額（不含折扣）
+   * @returns {number} 訂單原始金額
    */
-  calculateTotal() {
+  calculateOriginalAmount() {
     let subtotal = 0;
     for (const item of this.orderItems) {
       subtotal += item.quantity * item.unitPrice;
@@ -60,14 +64,39 @@ export class OrderService {
   }
 
   /**
+   * 計算應用折扣
+   * @returns {number} 應用的折扣金額
+   */
+  calculateDiscount() {
+    let discount = 0;
+    
+    if (this.thresholdDiscount) {
+      const originalAmount = this.calculateOriginalAmount();
+      if (originalAmount >= this.thresholdDiscount.threshold) {
+        discount = this.thresholdDiscount.discount;
+      }
+    }
+    
+    return discount;
+  }
+
+  /**
+   * 計算訂單最終金額
+   * @returns {number} 訂單最終金額
+   */
+  calculateTotal() {
+    const originalAmount = this.calculateOriginalAmount();
+    const discount = this.calculateDiscount();
+    return originalAmount - discount;
+  }
+
+  /**
    * 獲取訂單摘要
    * @returns {Object} 訂單摘要
    */
   getOrderSummary() {
-    const originalAmount = this.calculateTotal();
-    let discount = 0;
-    
-    // 計算折扣（暫時沒有實現）
+    const originalAmount = this.calculateOriginalAmount();
+    const discount = this.calculateDiscount();
     
     return {
       totalAmount: originalAmount - discount,
