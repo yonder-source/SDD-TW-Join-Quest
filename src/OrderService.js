@@ -116,8 +116,10 @@ export class OrderService {
       let quantity = item.quantity;
       
       // 應用買一送一促銷（化妝品類別）
+      // 邏輯：購買 N 件化妝品應收 N + ceil(N/2) 件
       if (this.buyOneGetOneCosmeticsActive && item.category === 'cosmetics') {
-        quantity = item.quantity * 2;
+        const giftQuantity = Math.ceil(item.quantity / 2);
+        quantity = item.quantity + giftQuantity;
       }
       
       return {
