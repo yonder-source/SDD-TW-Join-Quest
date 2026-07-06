@@ -27,6 +27,10 @@ Given('the buy one get one promotion for cosmetics is active', function() {
   orderService.activateBuyOneGetOneCosmetics();
 });
 
+Given('the Double-11 promotion is active', function() {
+  orderService.activateDouble11Promotion();
+});
+
 // When Steps
 When('a customer places an order with:', function(dataTable) {
   const rows = dataTable.hashes();
