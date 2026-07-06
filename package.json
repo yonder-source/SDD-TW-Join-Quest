@@ -5,8 +5,8 @@
   "main": "src/index.js",
   "type": "module",
   "scripts": {
-    "test": "cucumber-js --tags '@wip and not @skip'",
-    "test:all": "cucumber-js",
+    "test": "cucumber-js",
+    "test:wip": "cucumber-js --tags '@wip and not @skip'",
     "test:watch": "cucumber-js --watch"
   },
   "keywords": ["bdd", "cucumber", "playwright"],
